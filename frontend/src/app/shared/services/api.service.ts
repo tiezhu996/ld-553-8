@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ChargingPile } from '../models/charging-pile.model';
 import { DashboardOverview } from '../models/dashboard.model';
+import { Complaint, DriverScore, DriverScoreStats } from '../models/driver-score.model';
 import { MaintenanceRecord } from '../models/maintenance-record.model';
 import { TripOrder } from '../models/trip-order.model';
 import { Vehicle } from '../models/vehicle.model';
@@ -24,4 +25,9 @@ export class ApiService {
   dashboardOverview(): Observable<DashboardOverview> { return this.http.get<DashboardOverview>(`${environment.apiBaseUrl}/dashboard/overview/`); }
   orderTrend(): Observable<Array<{ day: string; count: number }>> { return this.http.get<Array<{ day: string; count: number }>>(`${environment.apiBaseUrl}/dashboard/order-trend/`); }
   revenueStats(): Observable<any> { return this.http.get(`${environment.apiBaseUrl}/dashboard/revenue-stats/`); }
+  listDriverScores(filters: Record<string, string> = {}): Observable<DriverScore[]> { return this.http.get<DriverScore[]>(`${environment.apiBaseUrl}/driver-scores/`, { params: new HttpParams({ fromObject: filters }) }); }
+  getDriverScore(id: number): Observable<DriverScore> { return this.http.get<DriverScore>(`${environment.apiBaseUrl}/driver-scores/${id}/`); }
+  driverScoreStats(): Observable<DriverScoreStats> { return this.http.get<DriverScoreStats>(`${environment.apiBaseUrl}/driver-scores/stats/`); }
+  listComplaints(filters: Record<string, string> = {}): Observable<Complaint[]> { return this.http.get<Complaint[]>(`${environment.apiBaseUrl}/complaints/`, { params: new HttpParams({ fromObject: filters }) }); }
+  createComplaint(data: Partial<Complaint>): Observable<Complaint> { return this.http.post<Complaint>(`${environment.apiBaseUrl}/complaints/`, data); }
 }

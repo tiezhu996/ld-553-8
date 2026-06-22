@@ -12,6 +12,7 @@ export class SidebarComponent {
     { label: '车辆管理', path: '/vehicles', roles: ['DRIVER', 'OPERATOR', 'ADMIN'] },
     { label: '充电桩', path: '/charging', roles: ['DRIVER', 'OPERATOR', 'ADMIN'] },
     { label: '出行订单', path: '/orders', roles: ['DRIVER', 'OPERATOR', 'ADMIN'] },
+    { label: '司机评分', path: '/driver-score', roles: ['OPERATOR', 'ADMIN'] },
     { label: '运营大屏', path: '/dashboard', roles: ['OPERATOR', 'ADMIN'] }
   ] as any[];
   constructor(public auth: AuthService) {}

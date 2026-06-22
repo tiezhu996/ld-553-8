@@ -20,5 +20,6 @@ urlpatterns = [
     path("health/", health),
     path("api/auth/login/", LoginView.as_view()),
     path("api/dashboard/", include("apps.dashboard.urls")),
+    path("api/", include("apps.driver_score.urls")),
     path("api/", include(router.urls)),
 ]

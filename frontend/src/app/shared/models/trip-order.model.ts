@@ -18,4 +18,6 @@ export interface TripOrder {
   fare: string;
   status: OrderStatus;
   payment_status: PaymentStatus;
+  rating?: number;
+  comment?: string;
 }

@@ -4,4 +4,5 @@ export enum PileType { FAST = 'FAST', SLOW = 'SLOW' }
 export enum PileStatus { IDLE = 'IDLE', CHARGING = 'CHARGING', FAULTY = 'FAULTY', MAINTENANCE = 'MAINTENANCE' }
 export enum OrderStatus { PENDING = 'PENDING', ACCEPTED = 'ACCEPTED', IN_PROGRESS = 'IN_PROGRESS', COMPLETED = 'COMPLETED', CANCELLED = 'CANCELLED' }
 export enum PaymentStatus { UNPAID = 'UNPAID', PAID = 'PAID', REFUNDED = 'REFUNDED' }
+export enum ComplaintType { SERVICE = 'SERVICE', DRIVING = 'DRIVING', HYGIENE = 'HYGIENE', DETOUR = 'DETOUR', OTHER = 'OTHER' }
 export type UserRole = 'DRIVER' | 'OPERATOR' | 'ADMIN';

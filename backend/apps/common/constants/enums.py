@@ -39,3 +39,11 @@ class PaymentStatus(models.TextChoices):
     UNPAID = "UNPAID", "未支付"
     PAID = "PAID", "已支付"
     REFUNDED = "REFUNDED", "已退款"
+
+
+class ComplaintType(models.TextChoices):
+    SERVICE = "SERVICE", "服务态度"
+    DRIVING = "DRIVING", "驾驶行为"
+    HYGIENE = "HYGIENE", "车内卫生"
+    DETOUR = "DETOUR", "绕路"
+    OTHER = "OTHER", "其他"
